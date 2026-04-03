@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigBuum – Formulário</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson:     #7a0c12;
+    --crimson-deep:#5a0009;
+    --crimson-mid: #9b1520;
+    --gold:        #c9a84c;
+    --gold-light:  #e8cc80;
+    --cream:       #f5ecd7;
+    --white:       #ffffff;
+    --input-bg:    rgba(255,255,255,0.08);
+    --input-border:rgba(201,168,76,0.35);
+    --input-focus: rgba(201,168,76,0.75);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 60% 0%, #c0303a 0%, var(--crimson-deep) 55%, #2a0004 100%);
+    font-family: 'Lato', sans-serif;
+    padding: 32px 16px;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: .45;
+  }
+
+  .card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 460px;
+    background: linear-gradient(160deg, rgba(122,12,18,0.92) 0%, rgba(80,0,6,0.97) 100%);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 18px;
+    padding: 44px 36px 40px;
+    box-shadow:
+      0 0 0 1px rgba(201,168,76,0.12),
+      0 32px 80px rgba(0,0,0,0.55),
+      inset 0 1px 0 rgba(201,168,76,0.2);
+    animation: fadeUp .6s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(28px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* --- Logo area --- */
+  .logo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 10px;
+  }
+
+  .shield {
+    width: 72px; height: 80px;
+    position: relative;
+  }
+
+  .shield svg { width: 100%; height: 100%; }
+
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  .brand-tagline {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(232,204,128,0.6);
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  /* Gold divider */
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 24px;
+  }
+
+  /* Headline */
+  .headline {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 28px;
+    line-height: 1.5;
+    letter-spacing: .3px;
+  }
+
+  /* Fields */
+  .field { margin-bottom: 14px; position: relative; }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 9px;
+    padding: 14px 16px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--white);
+    outline: none;
+    transition: border-color .25s, background .25s, box-shadow .25s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder { color: rgba(255,255,255,0.42); }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--input-focus);
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+
+  /* Phone row */
+  .phone-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 9px;
+    padding: 0 16px;
+    transition: border-color .25s, background .25s, box-shadow .25s;
+  }
+
+  .phone-row:focus-within {
+    border-color: var(--input-focus);
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+
+  .phone-flag { font-size: 18px; flex-shrink: 0; }
+  .phone-ddd { color: rgba(255,255,255,0.45); font-size: 13px; flex-shrink: 0; }
+
+  .phone-row input {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 14px 0;
+    flex: 1;
+    font-size: 14px;
+    color: var(--white);
+  }
+
+  /* Select styling */
+  .select-wrap { position: relative; }
+
+  .select-wrap select {
+    cursor: pointer;
+    color: rgba(255,255,255,0.42);
+    padding-right: 40px;
+  }
+
+  .select-wrap select.filled { color: var(--white); }
+
+  .select-wrap::after {
+    content: '▾';
+    position: absolute; right: 16px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    pointer-events: none;
+    font-size: 14px;
+  }
+
+  select option { background: var(--crimson-deep); color: var(--white); }
+
+  /* Error */
+  .error-msg {
+    font-size: 11px;
+    color: #ff8a8a;
+    margin-top: 4px;
+    padding-left: 4px;
+    display: none;
+  }
+
+  .field.invalid .error-msg { display: block; }
+  .field.invalid input,
+  .field.invalid select,
+  .field.invalid .phone-row {
+    border-color: rgba(255,120,120,0.7) !important;
+  }
+
+  /* Button */
+  .btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--gold) 0%, #a87c2a 100%);
+    border: none;
+    border-radius: 9px;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--crimson-deep);
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, filter .2s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+
+  .btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(201,168,76,0.42);
+  }
+
+  .btn:active { transform: translateY(0); }
+
+  /* Success state */
+  .success-overlay {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 0;
+    animation: fadeUp .5s ease both;
+  }
+
+  .success-overlay.visible { display: flex; }
+
+  .success-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--gold), #a87c2a);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 0 30px rgba(201,168,76,0.4);
+  }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+    text-align: center;
+  }
+
+  .success-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Logo -->
+  <div class="logo-wrap">
+    <!-- Shield SVG inline (simplified BigBuum crest) -->
+    <div class="shield">
+      <svg viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 4 L96 20 L96 58 Q96 90 50 108 Q4 90 4 58 L4 20 Z" fill="#7a0c12" stroke="#c9a84c" stroke-width="2.5"/>
+        <path d="M50 12 L88 26 L88 58 Q88 84 50 100 Q12 84 12 58 L12 26 Z" fill="#5a0009" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+        <!-- Banner -->
+        <rect x="12" y="14" width="76" height="22" rx="4" fill="#8b1018" stroke="#c9a84c" stroke-width="1.5"/>
+        <text x="50" y="29" text-anchor="middle" font-family="serif" font-size="10" font-weight="bold" fill="#e8cc80" letter-spacing="1">BIGBUUM</text>
+        <!-- Apple simplified -->
+        <ellipse cx="50" cy="68" rx="16" ry="18" fill="#9b1520"/>
+        <path d="M44 52 Q50 46 56 52" stroke="#c9a84c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M36 62 Q34 68 38 74" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+        <ellipse cx="44" cy="62" rx="5" ry="4" fill="rgba(255,255,255,0.15)"/>
+      </svg>
+    </div>
+    <div class="brand-name">BigBuum</div>
+    <div class="brand-tagline">Transformação que você sente</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="headline">Preencha o formulário abaixo<br>com seus dados</p>
+
+  <!-- Form -->
+  <div id="form-body">
+    <div class="field" id="f-name">
+      <input type="text" id="name" placeholder="Digite seu nome" autocomplete="name">
+      <div class="error-msg">Por favor, insira seu nome.</div>
+    </div>
+
+    <div class="field" id="f-email">
+      <input type="email" id="email" placeholder="Digite seu melhor e-mail" autocomplete="email">
+      <div class="error-msg">E-mail inválido.</div>
+    </div>
+
+    <div class="field" id="f-phone">
+      <div class="phone-row">
+        <span class="phone-flag">🇧🇷</span>
+        <span class="phone-ddd">+55</span>
+        <input type="tel" id="phone" placeholder="DDD + WhatsApp" maxlength="15" autocomplete="tel">
+      </div>
+      <div class="error-msg">Insira um número válido (ex: 11 99999-9999).</div>
+    </div>
+
+    <div class="field" id="f-age">
+      <input type="number" id="age" placeholder="Digite sua idade" min="16" max="99">
+      <div class="error-msg">Por favor, insira uma idade válida.</div>
+    </div>
+
+    <div class="field" id="f-goal">
+      <input type="text" id="goal" placeholder="Qual é o seu objetivo corporal?">
+      <div class="error-msg">Conta pra gente seu objetivo.</div>
+    </div>
+
+    <div class="field select-wrap" id="f-invest">
+      <select id="invest">
+        <option value="" disabled selected>Até quanto deseja investir no seu cuidado?</option>
+        <option value="ate200">Até R$ 200</option>
+        <option value="200-500">R$ 200 – R$ 500</option>
+        <option value="500-1000">R$ 500 – R$ 1.000</option>
+        <option value="1000-2000">R$ 1.000 – R$ 2.000</option>
+        <option value="acima2000">Acima de R$ 2.000</option>
+      </select>
+      <div class="error-msg">Selecione uma opção.</div>
+    </div>
+
+    <button class="btn" onclick="submitForm()">Enviar</button>
+  </div>
+
+  <!-- Success -->
+  <div class="success-overlay" id="success">
+    <div class="success-icon">✓</div>
+    <div class="success-title">Recebemos seus dados!</div>
+    <p class="success-text">Em breve nossa equipe entrará em contato<br>pelo WhatsApp informado. Fique de olho! 🍎</p>
+  </div>
+
+</div>
+
+<script>
+  // Phone mask
+  document.getElementById('phone').addEventListener('input', function(e) {
+    let v = e.target.value.replace(/\D/g,'');
+    if (v.length > 11) v = v.slice(0,11);
+    if (v.length > 7)      v = v.slice(0,2)+' '+v.slice(2,7)+'-'+v.slice(7);
+    else if (v.length > 2) v = v.slice(0,2)+' '+v.slice(2);
+    e.target.value = v;
+  });
+
+  // Select color update
+  document.getElementById('invest').addEventListener('change', function() {
+    this.classList.add('filled');
+  });
+
+  function validate(id, fn) {
+    const el = document.getElementById(id);
+    const wrap = document.getElementById('f-'+id);
+    const ok = fn(el.value.trim());
+    wrap.classList.toggle('invalid', !ok);
+    return ok;
+  }
+
+  function submitForm() {
+    const validations = [
+      validate('name',   v => v.length >= 2),
+      validate('email',  v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)),
+      validate('phone',  v => v.replace(/\D/g,'').length >= 10),
+      validate('age',    v => v !== '' && +v >= 16 && +v <= 99),
+      validate('goal',   v => v.length >= 3),
+      validate('invest', v => v !== ''),
+    ];
+
+    if (validations.every(Boolean)) {
+      document.getElementById('form-body').style.display = 'none';
+      document.getElementById('success').classList.add('visible');
+    }
+  }
+</script>
+</body>
+</html>
